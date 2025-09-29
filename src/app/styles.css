@@ -1,0 +1,218 @@
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#6b7280;
+  --primary:#4f46e5;
+  --primary-600:#4338ca;
+  --danger:#ef4444;
+  --ring:#a5b4fc;
+  --border:#e5e7eb;
+
+  /* ไล่เฉดสำหรับแบรนด์ */
+  --brand-grad: linear-gradient(135deg, #4f46e5 0%, #10b981 100%);
+}
+
+*{ box-sizing:border-box }
+html,body,#root{ height:100% }
+
+body{
+  margin:0;
+  /* ใช้ Kanit เป็นฟอนต์หลักทั้งเว็บ */
+  font-family: "Kanit", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+               Roboto, "Helvetica Neue", Arial;
+  color:var(--text);
+  background:var(--bg);
+}
+
+/* สืบทอดฟอนต์ให้ทุกคอนโทรล (กันเบราว์เซอร์บางตัวไม่อินเฮอริท) */
+button, input, select, textarea { font-family: inherit; }
+
+/* ให้ Sidebar และลูก ๆ สืบทอดฟอนต์จาก body */
+.sidebar, .sidebar * { font-family: inherit; }
+
+/* ====== Layout / Page ====== */
+.container{
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+.page-title{
+  margin: 8px 0 16px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+/* โลโก้ตัวหนังสือ StudentPlus (ถ้าใช้ภายในแอป) */
+.brand{
+  font-weight: 800;
+  background: var(--brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ====== Card ====== */
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 8px 30px rgba(2,6,23,.06);
+}
+
+/* ====== Form ====== */
+.form-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+@media (max-width: 720px){
+  .form-grid{ grid-template-columns: 1fr; }
+}
+
+.field{ display:flex; flex-direction:column; gap:6px; }
+.label{ font-size:14px; font-weight:600; }
+.hint{ font-size:12px; color:var(--muted); }
+
+.input, .select, .textarea{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius: 10px;
+  background:#fff;
+  outline: none;
+  transition: box-shadow .15s, border-color .15s;
+}
+.textarea{ min-height: 96px; resize: vertical; }
+
+.input:focus, .select:focus, .textarea:focus{
+  border-color: var(--ring);
+  /* เผื่อบางเบราว์เซอร์ไม่รองรับ color-mix → มองข้ามเฉย ๆ */
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ring) 35%, transparent);
+}
+
+/* Error */
+.error{
+  color: var(--danger);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* ====== Buttons / Actions ====== */
+.actions{
+  display:flex; gap:10px; margin-top: 12px;
+}
+.btn{
+  appearance:none;
+  border:1px solid transparent;
+  background: var(--primary);
+  color:#fff;
+  padding:10px 14px;
+  font-weight:700;
+  border-radius: 10px;
+  cursor:pointer;
+  transition: transform .05s ease, background .15s ease, box-shadow .15s ease, opacity .15s ease;
+  box-shadow: 0 6px 18px rgba(79,70,229,.25);
+}
+.btn:hover{ background: var(--primary-600); }
+.btn:active{ transform: translateY(1px); }
+.btn:disabled{ opacity:.6; cursor:not-allowed; }
+
+.btn.secondary{
+  background:#fff; color:var(--text);
+  border-color: var(--border);
+  box-shadow:none;
+}
+.btn.secondary:hover{ background:#f8fafc; }
+.btn.block{ width:100%; }
+
+/* ====== Sidebar Navigation ======
+   ทำให้ “การตั้งค่า” มีขนาดฟอนต์/สไตล์เท่ากับเมนูอื่น ๆ  */
+.nav-link{
+  display:block;
+  padding:8px 10px;
+  border-radius:8px;
+  color:#e2e8f0;
+  text-decoration:none;
+  font-size:14px;       /* ขนาดเดียวกับเมนูอื่น */
+  font-weight:600;      /* หนักเท่ากัน */
+  border:1px solid transparent;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, transform .05s ease;
+}
+.nav-link:hover{ background:rgba(255,255,255,.06); }
+.nav-link.active{
+  color:#0f172a;
+  background:#a5b4fc;
+}
+
+/* ปุ่มสำหรับเมนูกลุ่ม (เช่น “การตั้งค่า”) ให้หน้าตาเหมือน .nav-link */
+.group-toggle{
+  display:flex; align-items:center; gap:8px;
+  width:100%;
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid transparent;
+  color:#e2e8f0;
+  background:transparent;
+  cursor:pointer;
+  text-align:left;
+  font-size:14px;
+  font-weight:600;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, transform .05s ease;
+}
+.group-toggle:hover{ background:rgba(255,255,255,.06); }
+.group-toggle.active{
+  color:#0f172a;
+  background:#a5b4fc;
+}
+
+/* เมนูย่อยใต้กลุ่ม */
+.nav-sub{ display:grid; gap:4px; padding-left:18px; }
+.nav-sub .nav-link{
+  padding:6px 10px;
+  background:transparent;
+}
+.nav-sub .nav-link.active{
+  background:#c7d2fe;
+  color:#0f172a;
+}
+
+/* โฟกัสเอาใจการเข้าถึง */
+.nav-link:focus-visible,
+.group-toggle:focus-visible,
+.btn:focus-visible,
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible{
+  outline:none;
+  box-shadow: 0 0 0 3px rgba(79,70,229,.35);
+}
+
+/* ===== Teacher Accounts: balanced form layout ===== */
+.ta-grid{
+  display:grid;
+  gap:12px;
+  grid-template-columns: 1.2fr 1fr 1fr 1.2fr auto; /* search | select | username | password | action */
+  align-items:end;
+}
+.ta-grid .field{ display:flex; flex-direction:column; gap:6px; }
+.ta-grid .ctrl{ height:36px; }
+.ta-grid .pass-row{ display:grid; grid-template-columns: 1fr auto auto; gap:8px; align-items:center; }
+.ta-grid .btn-sm{ height:36px; padding:0 12px; }
+.ta-grid .w-full{ width:100%; height:36px; }
+.ta-grid .hint{ font-size:12px; color:#6b7280; }
+
+/* Responsive */
+@media (max-width:1100px){
+  .ta-grid{ grid-template-columns: 1fr 1fr 1fr; }
+  .ta-pass{ grid-column: 1 / -1; } /* password ยืดเต็มแถว */
+}
+@media (max-width:900px){
+  .ta-grid{ grid-template-columns: 1fr 1fr; }
+  .ta-pass{ grid-column: 1 / -1; }
+  .ta-actions{ grid-column: 1 / -1; }
+}
+@media (max-width:600px){
+  .ta-grid{ grid-template-columns: 1fr; }
+}

@@ -1,0 +1,166 @@
+/* src/features/teacher-accounts/TeacherAccountsPage.css */
+
+.ta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+@media (max-width: 768px) {
+  .ta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ta-grid .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ta-grid .ctrl {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.ta-grid .ctrl:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px #3b82f6;
+}
+
+.ta-pass {
+  grid-column: 1 / -1;
+}
+
+.ta-pass .pass-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ta-pass .pass-row .ctrl {
+  flex: 1;
+}
+
+.ta-actions {
+  grid-column: 1 / -1;
+}
+
+.label-tip {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: #6b7280;
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 16px;
+  font-size: 12px;
+  margin-left: 4px;
+  cursor: help;
+}
+
+.btn-sm {
+  padding: 6px 12px !important;
+  font-size: 12px !important;
+  min-height: unset !important;
+}
+
+.w-full {
+  width: 100%;
+}
+
+/* Table styles */
+.teacher-accounts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.teacher-accounts-table th {
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 12px 8px;
+  font-weight: 600;
+  background: #f9fafb;
+}
+
+.teacher-accounts-table td {
+  border-bottom: 1px solid #f3f4f6;
+  padding: 12px 8px;
+  vertical-align: top;
+}
+
+.teacher-accounts-table tr:hover {
+  background: #f9fafb;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-enabled {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.status-disabled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.action-buttons .btn {
+  font-size: 12px;
+  padding: 4px 8px;
+  min-height: unset;
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+  .teacher-accounts-table {
+    font-size: 12px;
+  }
+  
+  .teacher-accounts-table th,
+  .teacher-accounts-table td {
+    padding: 8px 4px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* Loading state */
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #6b7280;
+  font-size: 14px;
+}

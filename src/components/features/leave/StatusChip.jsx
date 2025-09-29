@@ -1,0 +1,20 @@
+import React from "react";
+
+export default function StatusChip({ status }) {
+  let color = "#6b7280";
+  if (status === "อนุมัติ") color = "#10b981";
+  else if (status === "ปฏิเสธ") color = "#ef4444";
+  else if (status === "รออนุมัติ") color = "#f59e0b";
+
+  const style = {
+    display: "inline-block",
+    padding: "2px 8px",
+    borderRadius: "12px",
+    fontSize: "12px",
+    fontWeight: "600",
+    color: "white",
+    backgroundColor: color,
+  };
+
+  return <span style={style}>{status}</span>;
+}

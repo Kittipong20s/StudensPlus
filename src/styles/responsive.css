@@ -1,0 +1,81 @@
+/* src/styles/responsive.css */
+/* ========== BASE ========== */
+/* ไม่เปลี่ยนอะไรในเดสก์ท็อปใหญ่เป็นพิเศษ */
+:root {
+  --sidebar-w: 240px;
+}
+
+/* NOTE:
+   Sidebar ของคุณตั้ง width ผ่าน inline-style ใน React
+   ถ้าต้องการบังคับแก้ความกว้างด้วย CSS ให้ใช้ !important
+*/
+
+/* ========== >= 1025px (Desktop) ========== */
+@media (min-width: 1025px) {
+  .sidebar { width: var(--sidebar-w) !important; }
+}
+
+/* ========== <= 1024px (Tablet) ========== */
+@media (max-width: 1024px) {
+  /* หด sidebar นิดนึง */
+  .sidebar { width: 220px !important; }
+
+  /* เว้นระยะเนื้อหา */
+  main { padding: 14px !important; }
+
+  /* ฟอร์มที่วางเป็นกริด ควรเหลือ 2 คอลัมน์ */
+  .form-grid { 
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .form-grid .actions { grid-column: 1 / -1; }
+
+  /* ใช้กับหน้า TeacherAccounts */
+  .ta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* ตารางให้มีสกรอลล์ได้ */
+  table { font-size: 14px; }
+  table th, table td { white-space: nowrap; }
+  .table-wrap, .table-scroll { overflow-x: auto; }
+}
+
+/* ========== <= 768px (Large Mobile / Small Tablet) ========== */
+@media (max-width: 768px) {
+  /* หด sidebar เพิ่ม */
+  .sidebar { width: 200px !important; }
+
+  /* auth card กว้างเต็ม */
+  .auth-wrap { padding: 12px; }
+  .auth-card--wide { width: 100%; max-width: 560px; margin: 0 auto; }
+
+  /* ฟอร์มเหลือคอลัมน์เดียว */
+  .form-grid, .ta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ลิงก์เมนูให้กดง่ายขึ้น */
+  .nav-link { padding: 10px 12px !important; }
+}
+
+/* ========== <= 640px (Phone) ========== */
+@media (max-width: 640px) {
+  /* ถ้าต้องการเล็กสุดจริง ๆ */
+  .sidebar { width: 180px !important; }
+
+  /* ขนาดตัวอักษรเล็กลงนิด */
+  body { font-size: 15px; }
+
+  /* การ์ดล็อกอิน */
+  .auth-card--wide { max-width: 94vw; }
+  .auth-title { font-size: 20px; }
+  .auth-subtitle { font-size: 13px; }
+
+  /* ตาราง */
+  table { font-size: 13px; }
+  table th, table td { padding: 6px 8px; }
+}
